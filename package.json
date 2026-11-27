@@ -1,0 +1,16 @@
+{
+  "name": "cake-recipe-management",
+  "version": "1.0.0",
+  "description": "A terminal menu to search and save cake recipes.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "prompt-sync": "^4.2.0"
+  }
+}
