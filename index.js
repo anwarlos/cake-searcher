@@ -52,7 +52,12 @@ const displayMenu = () => {
   console.log("5. Get All Ingredients of Saved Recipes");
   console.log("0. Exit");
   const choice = prompt("Enter a number (1-5) or 0 to exit: ");
-  return parseInt(choice);
+  const number = parseInt(choice);
+  // Only accept a plain number: "1abc" or "" is an invalid choice (-1)
+  if (String(number) !== choice.trim()) {
+    return -1;
+  }
+  return number;
 }
 
 
@@ -66,17 +71,29 @@ do {
       console.log(getUniqueAuthors(cakeRecipes));
       break;
     case 2: {
-      const author = prompt("Enter the name of the author: ");
+      const author = prompt("Enter the name of the author: ").trim();
+      if (author === "") {
+        console.log("Please enter the name of an author.");
+        break;
+      }
       printRecipeNames(getRecipesByAuthor(cakeRecipes, author));
       break;
     }
     case 3: {
-      const ingredient = prompt("Enter an ingredient: ");
+      const ingredient = prompt("Enter an ingredient: ").trim();
+      if (ingredient === "") {
+        console.log("Please enter an ingredient.");
+        break;
+      }
       printRecipeNames(getRecipesByIngredient(cakeRecipes, ingredient));
       break;
     }
     case 4: {
-      const name = prompt("Enter the name of the recipe: ");
+      const name = prompt("Enter the name of the recipe: ").trim();
+      if (name === "") {
+        console.log("Please enter the name of a recipe.");
+        break;
+      }
       const recipe = getRecipeByName(cakeRecipes, name);
       if (recipe === null) {
         console.log("No recipe found.");
@@ -84,7 +101,7 @@ do {
       }
       console.log(recipe);
       const answer = prompt("Do you want to save the ingredients of this recipe? (y/n): ");
-      if (answer.toLowerCase() === "y") {
+      if (answer.trim().toLowerCase() === "y") {
         savedRecipes = [...savedRecipes, recipe];
         console.log(`"${recipe.Name}" is saved.`);
       }
